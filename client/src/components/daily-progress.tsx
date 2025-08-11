@@ -77,63 +77,57 @@ export default function DailyProgress() {
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-4">
-        <h3 className="font-semibold text-slate-900">Today's Progress</h3>
-      </CardHeader>
-      
-      <CardContent className="space-y-4">
-        {/* Overall Progress */}
-        <div>
-          <div className="flex items-center justify-between text-sm mb-2">
-            <span className="text-slate-600">Overall Completion</span>
-            <span className="font-medium text-slate-900">{progress.overall}%</span>
-          </div>
-          <Progress value={progress.overall} className="h-2" />
+    <div className="space-y-4">
+      {/* Overall Progress */}
+      <div>
+        <div className="flex items-center justify-between text-sm mb-2">
+          <span className="text-slate-600">Overall Completion</span>
+          <span className="font-medium text-slate-900">{progress.overall}%</span>
         </div>
+        <Progress value={progress.overall} className="h-2" />
+      </div>
 
-        {/* Category Breakdown */}
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-              <span className="text-sm text-slate-600">Work Tasks</span>
-            </div>
-            <span className="text-sm font-medium text-slate-900">
-              {progress.work.completed}/{progress.work.total}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-amber-500 rounded-full"></div>
-              <span className="text-sm text-slate-600">Personal</span>
-            </div>
-            <span className="text-sm font-medium text-slate-900">
-              {progress.personal.completed}/{progress.personal.total}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-emerald-500 rounded-full"></div>
-              <span className="text-sm text-slate-600">Breaks</span>
-            </div>
-            <span className="text-sm font-medium text-slate-900">
-              {progress.break.completed}/{progress.break.total}
-            </span>
-          </div>
-        </div>
-
-        {/* Focus Streak */}
-        <div className="pt-3 border-t border-slate-200">
+      {/* Category Breakdown */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <Flame className="w-4 h-4 text-amber-500" />
-            <span className="text-sm text-slate-600">Focus Streak:</span>
-            <span className="text-sm font-medium text-slate-900">{focusStreak} days</span>
+            <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+            <span className="text-sm text-slate-600">Work Tasks</span>
           </div>
+          <span className="text-sm font-medium text-slate-900">
+            {progress.work.completed}/{progress.work.total}
+          </span>
         </div>
-      </CardContent>
-    </Card>
+
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <div className="w-3 h-3 bg-amber-500 rounded-full"></div>
+            <span className="text-sm text-slate-600">Personal</span>
+          </div>
+          <span className="text-sm font-medium text-slate-900">
+            {progress.personal.completed}/{progress.personal.total}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <div className="w-3 h-3 bg-emerald-500 rounded-full"></div>
+            <span className="text-sm text-slate-600">Breaks</span>
+          </div>
+          <span className="text-sm font-medium text-slate-900">
+            {progress.break.completed}/{progress.break.total}
+          </span>
+        </div>
+      </div>
+
+      {/* Focus Streak */}
+      <div className="pt-3 border-t border-slate-200">
+        <div className="flex items-center space-x-2">
+          <Flame className="w-4 h-4 text-amber-500" />
+          <span className="text-sm text-slate-600">Focus Streak:</span>
+          <span className="text-sm font-medium text-slate-900">{focusStreak} days</span>
+        </div>
+      </div>
+    </div>
   );
 }

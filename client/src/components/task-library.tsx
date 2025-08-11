@@ -84,44 +84,22 @@ export default function TaskLibrary() {
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-4">
-        <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-slate-900">Task Library</h3>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setIsCollapsed(!isCollapsed)}
-            className="p-1 h-auto"
-          >
-            {isCollapsed ? (
-              <ChevronDown className="w-4 h-4 text-slate-400" />
-            ) : (
-              <ChevronUp className="w-4 h-4 text-slate-400" />
-            )}
-          </Button>
-        </div>
-      </CardHeader>
-      
-      {!isCollapsed && (
-        <CardContent className="pt-0">
-          <div className="space-y-2">
-            {templates.map((template) => (
-              <DraggableTask key={template.id} task={template} />
-            ))}
-          </div>
+    <div>
+      <div className="space-y-2">
+        {templates.map((template) => (
+          <DraggableTask key={template.id} task={template} />
+        ))}
+      </div>
 
-          <Button
-            variant="ghost"
-            onClick={handleAddCustomTask}
-            className="w-full mt-3 py-2 text-sm text-primary hover:bg-primary/5 transition-colors"
-            disabled={createTemplate.isPending}
-          >
-            <Plus className="w-4 h-4 mr-1" />
-            Add Custom Task
-          </Button>
-        </CardContent>
-      )}
-    </Card>
+      <Button
+        variant="ghost"
+        onClick={handleAddCustomTask}
+        className="w-full mt-3 py-2 text-sm text-primary hover:bg-primary/5 transition-colors"
+        disabled={createTemplate.isPending}
+      >
+        <Plus className="w-4 h-4 mr-1" />
+        Add Custom Task
+      </Button>
+    </div>
   );
 }

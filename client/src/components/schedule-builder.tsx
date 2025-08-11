@@ -254,47 +254,40 @@ export default function ScheduleBuilder({ onNewTask }: ScheduleBuilderProps) {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-slate-900">Today's Schedule</h3>
-          <div className="flex items-center space-x-2">
-            <span className="text-sm text-slate-500">
-              {format(new Date(), 'EEEE, MMM d')}
-            </span>
-            <Button variant="ghost" size="sm">
-              <Calendar className="w-4 h-4" />
-            </Button>
-          </div>
-        </div>
-      </CardHeader>
+    <div>
+      <div className="flex items-center justify-between mb-4">
+        <span className="text-sm text-slate-500">
+          {format(new Date(), 'EEEE, MMM d')}
+        </span>
+        <Button variant="ghost" size="sm">
+          <Calendar className="w-4 h-4" />
+        </Button>
+      </div>
 
-      <CardContent>
-        <div className="space-y-1">
-          {timeSlots.map((time) => (
-            <TimeSlot
-              key={time}
-              time={time}
-              timeBlock={getTimeBlockForSlot(time)}
-              onDrop={handleDrop}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-              onToggleComplete={handleToggleComplete}
-            />
-          ))}
-        </div>
+      <div className="space-y-1">
+        {timeSlots.map((time) => (
+          <TimeSlot
+            key={time}
+            time={time}
+            timeBlock={getTimeBlockForSlot(time)}
+            onDrop={handleDrop}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+            onToggleComplete={handleToggleComplete}
+          />
+        ))}
+      </div>
 
-        <div className="mt-6 pt-4 border-t border-slate-200">
-          <Button 
-            onClick={onNewTask} 
-            className="w-full"
-            disabled={createTimeBlock.isPending}
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            Add New Time Block
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+      <div className="mt-6 pt-4 border-t border-slate-200">
+        <Button 
+          onClick={onNewTask} 
+          className="w-full"
+          disabled={createTimeBlock.isPending}
+        >
+          <Plus className="w-4 h-4 mr-2" />
+          Add New Time Block
+        </Button>
+      </div>
+    </div>
   );
 }
