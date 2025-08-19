@@ -89,7 +89,7 @@ export default function Home() {
           {/* Sidebar Sections */}
           <div className="space-y-6">
             <DropdownSection title="Task Library" icon={Clock} defaultOpen={true}>
-              <TaskLibrary />
+              <TaskLibrary onAddTask={() => setIsTaskModalOpen(true)} />
             </DropdownSection>
             
             <DropdownSection title="Daily Progress" icon={TrendingUp} defaultOpen={true}>

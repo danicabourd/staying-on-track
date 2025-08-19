@@ -52,14 +52,22 @@ function DraggableTask({ task }: DraggableTaskProps) {
   );
 }
 
-export default function TaskLibrary() {
+interface TaskLibraryProps {
+  onAddTask?: () => void;
+}
+
+export default function TaskLibrary({ onAddTask }: TaskLibraryProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const { data: templates = [], isLoading } = useTaskTemplates();
   const createTemplate = useCreateTaskTemplate();
+  
+  // Type assertion to fix TypeScript issues
+  const typedTemplates = templates as TaskTemplate[];
 
   const handleAddCustomTask = async () => {
-    // TODO: Open task creation modal or inline form
-    console.log('Add custom task');
+    if (onAddTask) {
+      onAddTask();
+    }
   };
 
   if (isLoading) {
@@ -86,7 +94,7 @@ export default function TaskLibrary() {
   return (
     <div>
       <div className="space-y-2">
-        {templates.map((template) => (
+        {typedTemplates.map((template) => (
           <DraggableTask key={template.id} task={template} />
         ))}
       </div>
